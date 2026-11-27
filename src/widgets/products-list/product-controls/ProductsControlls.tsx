@@ -1,27 +1,31 @@
 "use client";
 
-import { validateProductsQuery } from "@entities/product/model/validateProductsQuery";
 import { Sort } from "./parts/sort/Sort";
-import { useSearchParams } from "next/navigation";
-import { CatalogQuery } from "@entities/product/model/types";
+import { PriceSort } from "@entities/product/model/types";
 import { PriceRange } from "./parts/price-range/PriceRange";
 import styles from "./product-controlls.module.scss";
 
-export function ProductsControlls({sort, minPrice, maxPrice}: CatalogQuery ) {
-  const searchParams = useSearchParams();
-  const rawQuery = Object.fromEntries(searchParams.entries());
-  const queryParams = validateProductsQuery(rawQuery);
+type ControllsProps = {
+  sort?: PriceSort | undefined;
+  minPrice?: number;
+  maxPrice?: number;
+  priceError?: string;
+};
 
-  if (queryParams === null) {
-    throw new Error(
-      "ProductsControls received invalid URL parameters",
-    );
-  };
+export function ProductsControlls({
+  sort,
+  minPrice,
+  maxPrice,
+  priceError,
+}: ControllsProps) {
+
 
   return (
     <div className={styles.controls}>
-      <PriceRange minPrice={minPrice} maxPrice={maxPrice}/>
+      <div>
+      <PriceRange minPrice={minPrice} maxPrice={maxPrice} priceError={priceError} />
+      </div>
       <Sort sort={sort} />
     </div>
   );
-};
+}

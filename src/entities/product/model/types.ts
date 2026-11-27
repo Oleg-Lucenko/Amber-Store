@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Category, Prisma, Product } from "@generated/prisma/client";
 
-export type { Product };
+export type { Category, Product };
 
 const productWithCategoryArgs = {
   include: {
@@ -47,7 +47,6 @@ export type ProductCardProps = Pick<
 };
 
 export type ProductListProps = {
-  listName: string;
   products: ProductUI[];
   totalPages?: number;
   catalogQuery: CatalogQuery;

@@ -5,9 +5,9 @@ import {
   ProductUI,
   ProductWithCategory,
   CategoryWithProducts,
-  PriceSort,
   ProductsUIData,
   CatalogQuery,
+  Category,
 } from "../model/types";
 import { notFound } from "next/navigation";
 
@@ -46,6 +46,16 @@ async function isProductScopeEmpty(
 
 // Product queries:
 
+export async function getCategory(
+  categorySlug: string,
+): Promise<Category | null> {
+  return prisma.category.findUnique({
+    where: {
+      slug: categorySlug,
+    },
+  });
+}
+
 export async function getAllProducts(
   catalogQuery: CatalogQuery,
 ): Promise<ProductsUIData> {
@@ -79,19 +89,10 @@ export async function getAllProducts(
   };
 }
 
-export async function getCategoryWithProducts(
-  categorySlug: string,
+export async function getCategoryProducts(
+  category: Category,
   catalogQuery: CatalogQuery,
-): Promise<CategoryWithProducts | null> {
-  const category = await prisma.category.findUnique({
-    where: {
-      slug: categorySlug,
-    },
-  });
-
-  if (!category) {
-    return null;
-  }
+): Promise<CategoryWithProducts> {
   const where = {
     categoryId: category.id,
     price: buildPriceFilter(catalogQuery),
