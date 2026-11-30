@@ -22,9 +22,7 @@ export function ProductsControlls({
 
   return (
     <div className={styles.controls}>
-      <div>
       <PriceRange minPrice={minPrice} maxPrice={maxPrice} priceError={priceError} />
-      </div>
       <Sort sort={sort} />
     </div>
   );
