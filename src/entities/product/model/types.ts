@@ -37,6 +37,7 @@ export type CatalogQuery = {
   sort?: PriceSort;
   minPrice?: number;
   maxPrice?: number;
+  search?: string;
 };
 
 export type ProductCardProps = Pick<

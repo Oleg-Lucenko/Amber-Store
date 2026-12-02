@@ -5,6 +5,7 @@ const AVAILABLE_KEYS: Array<keyof CatalogQuery> = [
   "sort",
   "minPrice",
   "maxPrice",
+  "search",
 ];
 
 type ValidationSuccess = {
@@ -105,6 +106,24 @@ export function validateProductsQuery(
     validatedParams[key] = price;
   }
 
+
+
+  if (query.search !== undefined) {
+    if (typeof query.search !== "string") {
+      return { success: false, error: "invalid_query" };
+    }
+
+    const search = query.search.trim();
+
+    if (search.length > 40) {
+      return { success: false, error: "invalid_query" };
+    }
+
+    if (search !== "") {
+      validatedParams.search = search;
+    }
+  }
+
   if (
     validatedParams.minPrice !== undefined &&
     validatedParams.maxPrice !== undefined &&
@@ -113,10 +132,10 @@ export function validateProductsQuery(
     return {
       success: false,
       error: "invalid_price_range",
-      data: validatedParams
+      data: validatedParams,
     };
   }
-
+  
   return {
     success: true,
     data: validatedParams,

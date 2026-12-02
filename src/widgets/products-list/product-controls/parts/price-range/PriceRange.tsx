@@ -1,3 +1,4 @@
+import controlStyles from "../../product-controls.module.scss";
 import styles from "./price-range.module.scss";
 
 type PriceRangeProps = {
@@ -15,7 +16,7 @@ export function PriceRange({
     <form method="get" className={styles.priceRange}>
       <span className={styles.heading}>Price range</span>
       <div className={styles.fields}>
-        <label className={styles.field}>
+        <label className={`${styles.field} ${controlStyles.control}`}>
           <span>From, $</span>
           <input
             name="minPrice"
@@ -26,7 +27,7 @@ export function PriceRange({
             placeholder="0.00"
           />
         </label>
-        <label className={styles.field}>
+        <label className={`${styles.field} ${controlStyles.control}`}>
           <span>To, $</span>
           <input
             name="maxPrice"
@@ -38,7 +39,7 @@ export function PriceRange({
           />
         </label>
 
-        <button type="submit" className={styles.apply}>
+        <button type="submit" className={`${styles.apply} ${controlStyles.control}`}>
           Apply
         </button>
       </div>

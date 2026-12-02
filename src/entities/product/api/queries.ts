@@ -1,32 +1,15 @@
 import prisma from "@shared/lib/prisma";
-import { centsToDollars, dollarsToCents } from "@shared/lib/money";
 import { pageSize, skip } from "@entities/product/model/pagination";
 import {
   ProductUI,
-  ProductWithCategory,
   CategoryWithProducts,
   ProductsUIData,
   CatalogQuery,
   Category,
 } from "../model/types";
 import { notFound } from "next/navigation";
-
-function mapProductToUI(product: ProductWithCategory): ProductUI {
-  const productUI = {
-    ...product,
-    priceDollars: centsToDollars(product.price),
-    categorySlug: product.category.slug,
-  };
-
-  return productUI;
-}
-
-function buildPriceFilter({ minPrice, maxPrice }: CatalogQuery) {
-  return {
-    gte: minPrice === undefined ? undefined : dollarsToCents(minPrice),
-    lte: maxPrice === undefined ? undefined : dollarsToCents(maxPrice),
-  };
-}
+import { buildProductsWhere } from "./buildProductsWhere";
+import { mapProductToUI } from "./mapProductToUI";
 
 async function isProductScopeEmpty(
   filteredProductsCount: number,
@@ -59,9 +42,7 @@ export async function getCategory(
 export async function getAllProducts(
   catalogQuery: CatalogQuery,
 ): Promise<ProductsUIData> {
-  const where = {
-    price: buildPriceFilter(catalogQuery),
-  };
+  const where = buildProductsWhere(catalogQuery);
 
   const [products, filteredProductsCount] = await Promise.all([
     prisma.product.findMany({
@@ -93,10 +74,7 @@ export async function getCategoryProducts(
   category: Category,
   catalogQuery: CatalogQuery,
 ): Promise<CategoryWithProducts> {
-  const where = {
-    categoryId: category.id,
-    price: buildPriceFilter(catalogQuery),
-  };
+  const where = buildProductsWhere(catalogQuery, category.id);
 
   const [products, filteredProductsCount] = await Promise.all([
     prisma.product.findMany({
@@ -144,3 +122,4 @@ export async function getProduct(
 
   return mapProductToUI(product);
 }
+

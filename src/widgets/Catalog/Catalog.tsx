@@ -1,5 +1,5 @@
 import { CatalogQuery, ProductUI } from "@entities/product/model/types";
-import { ProductsControlls } from "@widgets/products-list/product-controls/ProductsControlls";
+import { ProductsControlls } from "@widgets/products-list/product-controls/ProductsControls";
 import { ProductsList } from "@widgets/products-list/ProductsList";
 import styles from "./catalog.module.scss";
 
